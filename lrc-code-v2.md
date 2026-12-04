@@ -12,7 +12,38 @@ Dibuat dari satu halaman HTML yang punya fungsi `renderFrame(f)`. Playwright mem
 ## Input yang dibutuhkan
 1. Audio (mp3/wav) dan durasinya (`ffprobe`).
 2. Lirik/teks beserta TIMESTAMP per baris, lebih baik per kata. Format `m:ss.s` atau LRC `[00:06.20]`. Kalau user hanya punya LRC per baris, kerjakan dulu dengan perkiraan lalu tawarkan LRC per kata (satu kata/frasa per baris LRC) untuk hasil yang presisi. LRC per kata dari user sudah cukup: tidak perlu ASR atau analisis audio untuk lirik.
-3. Bahasa pemrograman (default TypeScript). Kalau tidak disebut, tanya SATU kali (boleh pakai pilihan tombol) atau pakai TypeScript. Jangan tebak dari proyek sebelumnya.
+## GATE WAJIB - TANYA BAHASA DULU (V2.1 - PALING PENTING, JANGAN DILANGGAR)
+
+ATURAN KERAS: AI DILARANG MULAI KERJA APAPUN SEBELUM USER JAWAB BAHASA.
+
+Langkah 1 - Jika user TIDAK menyebut bahasa di pesan pertamanya, AI WAJIB BERHENTI dan HANYA bertanya ini, JANGAN bikin HTML, JANGAN analisis audio, JANGAN render, JANGAN nebak:
+
+> "Mau pake bahasa apa bro buat video ini?
+> 1. TypeScript
+> 2. Python
+> 3. Rust
+> 4. Java
+> 5. Go
+> 6. C#
+> 7. PHP
+> 8. Ruby
+> 9. Swift
+> 10. Lua
+> 
+> Pilih angka / namanya aja, gua langsung gas."
+
+Langkah 2 - Tunggu jawaban user. Kalau user jawab "terserah / bebas / sama aja", TANYA LAGI SEKALI: "Oke gua pake TypeScript ya? Jawab OK dulu bro biar gua gas." JANGAN langsung gas.
+
+Langkah 3 - Setelah user jawab OK / pilih bahasa, BARU boleh lanjut ke analisis audio + bikin data `P`.
+
+DILARANG KERAS:
+- DILARANG pake default TypeScript tanpa konfirmasi user.
+- DILARANG nebak dari proyek sebelumnya ("kemarin pake Python, sekarang pasti Python juga").
+- DILARANG nebak dari judul lagu / bahasa lagu.
+- DILARANG nanya bahasa sambil langsung ngerjain (misal "Gua pake TS ya, sambil gua render..."). Nanya = BERHENTI TOTAL.
+- DILARANG nanya bahasa di akhir pesan yang panjang. Pertanyaannya harus jadi SATU-SATUNYA isi pesan pertama.
+
+Kenapa ini penting: Aturan per bahasa di TAMBAHAN B itu beda total (Python dilarang `;`, Rust wajib `!`, PHP wajib `$`). Kalau salah bahasa dari awal, seluruh video harus render ulang.
 4. Judul/nama file (mis. `kumilikMu.ts`), warna dominan (opsional).
 5. Bahasa teks UI (komentar, output terminal) mengikuti bahasa lagu atau bahasa user. Jangan campur.
 
